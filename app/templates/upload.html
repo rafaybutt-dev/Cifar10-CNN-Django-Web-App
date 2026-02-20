@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Image Classifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar h2 {
+            font-weight: 600;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ffd700;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        h3{
+            margin: 36px 0px;
+        }
+
+        .upload-box {
+            border: 2px dashed white;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            margin-top: 40px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #1d2671;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .file-name {
+            /* margin-top: 15px; */
+            font-size: 14px;
+            color: #ffd700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>AI Image Classifier</h2>
+        <a href="/">Home</a>
+    </div>
+
+    <div class="main">
+        <div class="card">
+            <h3>Upload Image for Prediction</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label class="upload-box" id="upload-label">
+                    Click to Upload Image
+                    <input type="file" name="image" accept="image/*" required id="imageInput">
+                </label>
+
+                <!-- File name will appear here -->
+                <div class="file-name" id="fileName"></div>
+
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Rafay Butt | Deep Learning Project
+    </footer>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const fileNameDiv = document.getElementById('fileName');
+
+        imageInput.addEventListener('change', () => {
+            if (imageInput.files.length > 0) {
+                fileNameDiv.textContent = `Selected File: ${imageInput.files[0].name}`;
+            } else {
+                fileNameDiv.textContent = '';
+            }
+        });
+    </script>
+
+</body>
+</html>
